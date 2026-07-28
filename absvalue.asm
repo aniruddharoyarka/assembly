@@ -1,0 +1,43 @@
+.MODEL SMALL
+.STACK 100H
+
+.DATA
+MSG0 DB "ENTER NUMBER: $"
+MSG1 DB 0AH,0DH, "NUMBER IS ALREADY POSITIVE$"
+MSG2 DB 0AH,0DH, "NUMBER CONVERTED TO ABS VALUE$"
+
+.CODE
+
+MAIN PROC
+    MOV AX, @DATA
+    MOV DS,AX
+    
+    MOV AH,9
+    LEA DX,MSG0
+    INT 21H
+    
+    MOV AH,1
+    INT 21H
+    
+    MOV BL, AL
+    CMP BL,0
+    JGE _GREATER
+    NEG BL
+    JMP _END
+    
+    
+    _GREATER:
+    MOV AH,9
+    LEA DX,MSG1
+    INT 21H
+    JMP _END   
+    
+    _END:
+        MOV AH,4CH
+        INT 21H
+        
+MAIN ENDP
+END MAIN
+
+
+
