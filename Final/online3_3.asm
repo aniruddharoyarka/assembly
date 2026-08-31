@@ -1,0 +1,38 @@
+.MODEL SMALL
+.STACK 100H
+.DATA
+N DW ?
+FACTORIAL DB 1
+LINE DB 0AH, 0DH, "$"
+
+.CODE
+MAIN PROC 
+    MOV AX, @DATA
+    MOV DS, AX
+    
+    CALL INDEC
+    MOV N,AX
+    MOV CX, N
+    
+    MOV AH, 9
+    LEA DX, LINE
+    INT 21H
+    
+    MOV AX ,1
+    
+    FACT:
+    MUL CX
+    DEC CX
+    CMP CX, 1    
+    JE END_
+    JMP FACT     
+        
+    END_:
+    CALL OUTDEC
+    MOV AH, 4CH
+    INT 21H 
+    
+MAIN ENDP
+INCLUDE INDEC.ASM
+INCLUDE OUTDEC.ASM
+END MAIN
